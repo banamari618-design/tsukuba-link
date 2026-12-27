@@ -4,435 +4,635 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TSUKUBA Link | つくばから、世界とつながる。</title>
+<title>TSUKUBA Link | Connect Beyond Borders</title>
+<meta name="description" content="つくばから、世界とつながる。人と文化をつなぐ国際交流プラットフォーム。">
 <style>
-:root{--blue:#1769aa;--navy:#123452;--sky:#eaf5ff;--green:#19a58b;--ink:#203348}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,"Noto Sans JP",sans-serif;color:var(--ink);background:#f6f9fc}
-header{background:white;padding:16px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #12345212}
-.logo{font-size:23px;font-weight:800;color:var(--blue)}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:bold}
-button{cursor:pointer;border:0;border-radius:9px;padding:11px 17px;font-weight:bold;background:var(--blue);color:white}
-button:hover{opacity:.86}
-button.secondary{background:#e8f2fb;color:var(--blue)}
-.lang{background:var(--navy)}
-.hero{padding:75px 7%;background:linear-gradient(120deg,#e4f4ff,#f7fbff 65%,#d9f5f0);text-align:center}
-.hero small{color:var(--green);font-weight:bold;letter-spacing:2px}
-h1{font-size:clamp(36px,6vw,62px);color:var(--navy);margin:18px 0}
-.hero p{font-size:18px;line-height:1.8}
-.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
-section{padding:55px 7%;max-width:1250px;margin:auto}
-.section-title{font-size:30px;color:var(--navy);margin:0 0 8px}
-.sub{color:#64788a;margin:0 0 25px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:white;border-radius:15px;padding:22px;box-shadow:0 5px 20px #173d5b0c}
-.card h3{color:var(--navy);margin-top:8px}
-.tag{display:inline-block;background:var(--sky);color:var(--blue);padding:5px 10px;border-radius:20px;font-size:12px;margin:3px}
-.event-meta{font-size:14px;color:#64788a;line-height:1.8}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 22px}
-.filters button{background:white;color:var(--blue);border:1px solid #d4e5f3}
-.filters button.active{background:var(--blue);color:white}
-input,select,textarea{width:100%;padding:12px;border:1px solid #cfdae4;border-radius:9px;font:inherit;margin:7px 0 13px;background:white}
-textarea{min-height:90px;resize:vertical}
-label{font-weight:bold;font-size:14px}
-.people-card{border-top:4px solid var(--green)}
-.count{font-size:14px;color:var(--green);font-weight:bold}
-.panel{background:#eaf5ff;border-radius:16px;padding:25px}
-.chatbox{background:white;border:1px solid #dce7ef;border-radius:12px;padding:15px;height:230px;overflow:auto;margin:12px 0}
-.message{background:#eaf5ff;border-radius:12px;padding:10px;margin:8px 0;max-width:85%}
-.message.me{background:#e2f6ef;margin-left:auto}
-.notice{background:#fff8e6;border-left:4px solid #e4a52c;padding:14px;border-radius:8px;margin:12px 0}
-.ad{border:1px dashed #9bb4c8;text-align:center;padding:25px;border-radius:12px;background:white}
-footer{background:var(--navy);color:white;text-align:center;padding:35px 15px}
-.hidden{display:none!important}
-.status{font-size:13px;color:#64788a}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
 
-/* 交流スポット */
-.place-card{padding:0;overflow:hidden}
-.place-card img{width:100%;height:185px;object-fit:cover;display:block}
+:root{
+  --bg:#07111f;
+  --bg2:#0b1b30;
+  --panel:#10243b;
+  --panel2:#142d49;
+  --blue:#39a9ff;
+  --cyan:#36e0e5;
+  --text:#f2f8ff;
+  --muted:#9bb0c7;
+  --line:rgba(150,195,230,.16);
+  --gradient:linear-gradient(110deg,#39a9ff,#36e0e5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,"Noto Sans JP",sans-serif;
+  line-height:1.7;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,91%);margin:auto}
+.muted{color:var(--muted)}
+.gradient-text{
+  background:var(--gradient);-webkit-background-clip:text;
+  background-clip:text;color:transparent
+}
+.eyebrow{
+  color:var(--cyan);font-size:12px;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase
+}
+.section{padding:100px 0}
+.section-head{margin-bottom:35px}
+.section-head h2{font-size:clamp(30px,5vw,45px);line-height:1.2;margin:10px 0}
+.section-head p{color:var(--muted);max-width:650px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:13px 21px;border-radius:9px;border:1px solid var(--line);
+  color:var(--text);background:rgba(255,255,255,.04);
+  font-weight:700;transition:.25s
+}
+.btn:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.btn-primary{
+  color:#041321;background:var(--gradient);border:0;
+  box-shadow:0 8px 30px rgba(45,180,240,.2)
+}
+.btn-primary:hover{box-shadow:0 10px 35px rgba(45,180,240,.4)}
+.tag{
+  display:inline-block;padding:5px 10px;border-radius:5px;
+  background:rgba(54,224,229,.1);color:var(--cyan);
+  font-size:11px;font-weight:800;letter-spacing:.5px
+}
+header{
+  position:fixed;z-index:100;top:0;width:100%;
+  background:rgba(7,17,31,.83);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line)
+}
+.nav{
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px
+}
+.logo{font-size:21px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:13px;color:#c2d3e4;font-weight:600}
+.nav-links a:hover{color:var(--cyan)}
+.nav-actions{display:flex;gap:9px;align-items:center}
+.lang-btn{
+  padding:8px 12px;border-radius:7px;color:var(--cyan);
+  border:1px solid rgba(54,224,229,.4);background:transparent;font-weight:700
+}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{
+  min-height:740px;padding:150px 0 90px;position:relative;
+  display:flex;align-items:center;overflow:hidden;
+  background:
+    linear-gradient(90deg,rgba(5,14,27,.97) 0%,rgba(5,14,27,.8) 48%,rgba(5,14,27,.35) 100%),
+    linear-gradient(0deg,var(--bg),transparent 45%),
+    url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=85") center/cover;
+}
+.hero:before{
+  content:"";position:absolute;width:500px;height:500px;
+  border:1px solid rgba(54,224,229,.2);border-radius:50%;
+  right:-100px;top:100px;box-shadow:0 0 0 45px rgba(54,224,229,.025),0 0 0 90px rgba(54,224,229,.02)
+}
+.hero-content{position:relative;z-index:2;max-width:760px}
+.hero h1{
+  font-size:clamp(46px,8vw,88px);line-height:1.08;
+  letter-spacing:-3px;margin:22px 0
+}
+.hero h1 span{display:block}
+.hero-desc{max-width:590px;color:#c1d0df;font-size:17px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+.hero-meta{display:flex;gap:30px;flex-wrap:wrap;margin-top:55px}
+.meta-item strong{display:block;font-size:23px;color:var(--cyan)}
+.meta-item small{color:var(--muted);font-size:11px;letter-spacing:1px}
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;opacity:.13;
+  background-image:linear-gradient(rgba(65,185,220,.2) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(65,185,220,.2) 1px,transparent 1px);
+  background-size:65px 65px;
+  mask-image:linear-gradient(90deg,transparent,black)
+}
+.ticker{
+  overflow:hidden;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);padding:15px 0;
+  background:#0b1b2c;color:#91afc8;white-space:nowrap
+}
+.ticker-track{display:flex;gap:55px;width:max-content;animation:move 30s linear infinite}
+.ticker span{font-size:12px;letter-spacing:2px;font-weight:800}
+.ticker b{color:var(--cyan)}
+@keyframes move{to{transform:translateX(-50%)}}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature-card,.person-card,.event-card,.place-card,.notice-card{
+  background:linear-gradient(145deg,rgba(19,43,68,.95),rgba(11,27,46,.95));
+  border:1px solid var(--line);border-radius:15px;overflow:hidden;
+  transition:.3s
+}
+.feature-card{padding:26px}
+.feature-card:hover,.person-card:hover,.event-card:hover,.place-card:hover{
+  transform:translateY(-5px);border-color:rgba(54,224,229,.5)
+}
+.feature-icon{
+  width:48px;height:48px;display:grid;place-items:center;
+  border-radius:12px;background:rgba(54,224,229,.1);
+  color:var(--cyan);font-size:22px;margin-bottom:20px
+}
+.feature-card h3{margin:0 0 8px;font-size:18px}
+.feature-card p{color:var(--muted);font-size:13px;margin:0}
+.dark-section{background:#091827;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.places-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.place-card{cursor:pointer}
+.place-img{height:220px;position:relative;overflow:hidden}
+.place-img img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.place-card:hover img{transform:scale(1.06)}
+.place-img:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#10243b)}
 .place-content{padding:20px}
-.place-content h3{margin:8px 0}
-.place-content p{line-height:1.7;color:#64788a;font-size:14px}
-.detail-button{width:100%;margin-top:8px}
-.place-modal{position:fixed;inset:0;background:#102b43b8;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
-.modal-box{background:white;border-radius:18px;max-width:760px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
-.modal-box img{width:100%;height:280px;object-fit:cover;display:block}
-.modal-content{padding:25px}
-.modal-content h2{color:var(--navy);margin-top:5px}
-.modal-content p{line-height:1.9}
-.modal-content h3{color:var(--blue);margin-bottom:5px}
-.close-button{position:absolute;right:13px;top:13px;background:white;color:var(--navy);border-radius:50%;width:42px;height:42px;padding:0;font-size:23px;box-shadow:0 2px 10px #0002}
-.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-@media(max-width:650px){
- header{position:static}
- nav{gap:10px}
- nav a{font-size:12px}
- .hero{padding:55px 5%}
- section{padding:40px 5%}
- .modal-box img{height:200px}
- .modal-content{padding:18px}
+.place-content h3{margin:10px 0 5px;font-size:21px}
+.place-content p{color:var(--muted);font-size:13px;margin:0 0 15px}
+.detail-link{color:var(--cyan);font-size:13px;font-weight:800}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}
+.filter-btn{
+  border:1px solid var(--line);background:transparent;color:#a9bdd0;
+  border-radius:30px;padding:8px 15px;font-size:12px;font-weight:700
+}
+.filter-btn.active,.filter-btn:hover{
+  color:#07111f;background:var(--gradient);border-color:transparent
+}
+.event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.event-card{padding:22px}
+.event-date{
+  color:var(--cyan);font-size:12px;font-weight:800;
+  letter-spacing:1px
+}
+.event-card h3{font-size:19px;margin:12px 0 8px}
+.event-card p{color:var(--muted);font-size:13px;min-height:45px}
+.event-info{display:flex;gap:12px;flex-wrap:wrap;color:#a9bfd2;font-size:11px;margin:16px 0}
+.event-bottom{border-top:1px solid var(--line);padding-top:15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.join-btn{border:0;background:var(--gradient);color:#061525;font-weight:800;border-radius:7px;padding:9px 13px;font-size:12px}
+.join-btn:disabled{opacity:.5;cursor:default}
+.people-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.person-card{padding:22px}
+.avatar{
+  width:60px;height:60px;border-radius:50%;display:grid;place-items:center;
+  font-size:23px;font-weight:900;color:#07111f;background:var(--gradient);
+  margin-bottom:15px
+}
+.person-card h3{margin:0;font-size:17px}
+.person-card .country{color:var(--cyan);font-size:12px}
+.person-card p{color:var(--muted);font-size:13px}
+.interests{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}
+.interests span{font-size:10px;background:rgba(255,255,255,.07);padding:5px 8px;border-radius:5px;color:#c3d5e6}
+.chat-layout{display:grid;grid-template-columns:300px 1fr;gap:18px}
+.chat-sidebar,.chat-window{
+  background:#10243b;border:1px solid var(--line);border-radius:14px;overflow:hidden
+}
+.chat-sidebar{padding:20px}
+.chat-user{padding:13px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.chat-user .avatar{width:39px;height:39px;font-size:15px;margin:0}
+.chat-user small{display:block;color:var(--muted)}
+.chat-window{min-height:400px;display:flex;flex-direction:column}
+.chat-top{padding:17px 20px;border-bottom:1px solid var(--line);font-weight:800}
+.chat-messages{padding:20px;flex:1;display:flex;flex-direction:column;gap:13px}
+.bubble{max-width:75%;padding:12px 15px;border-radius:12px;font-size:13px;background:#1a3654}
+.bubble.mine{align-self:flex-end;background:#126b83}
+.chat-compose{padding:14px;border-top:1px solid var(--line);display:flex;gap:9px}
+.chat-compose input,.search-input{
+  min-width:0;flex:1;background:#071727;border:1px solid var(--line);
+  border-radius:8px;padding:12px;color:white;outline:none
+}
+.chat-compose input:focus,.search-input:focus{border-color:var(--cyan)}
+.chat-compose button{border:0;border-radius:8px;background:var(--gradient);padding:0 18px;font-weight:900}
+.translation{margin:0 20px 15px;padding:12px;border:1px solid rgba(54,224,229,.2);border-radius:8px;color:var(--muted);font-size:12px}
+.notice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.notice-card{padding:20px}
+.notice-card small{color:var(--cyan)}
+.notice-card h3{font-size:15px}
+.notice-card p{color:var(--muted);font-size:12px}
+.cta{
+  padding:65px 35px;text-align:center;border-radius:20px;
+  background:radial-gradient(circle at 50% 0%,rgba(54,224,229,.18),transparent 55%),
+  linear-gradient(130deg,#102c49,#0b1a2d);
+  border:1px solid rgba(54,224,229,.2)
+}
+.cta h2{font-size:clamp(27px,5vw,42px);margin:10px 0}
+footer{padding:40px 0;border-top:1px solid var(--line);background:#050d17}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+footer p{color:var(--muted);font-size:11px}
+.modal{
+  position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.8);
+  display:none;align-items:center;justify-content:center;padding:20px;
+  backdrop-filter:blur(8px)
+}
+.modal.show{display:flex}
+.modal-box{
+  width:min(680px,100%);max-height:90vh;overflow:auto;
+  background:#10243b;border:1px solid rgba(54,224,229,.3);
+  border-radius:16px;position:relative
+}
+.modal-box img{width:100%;height:250px;object-fit:cover}
+.modal-body{padding:25px}
+.modal-body h2{margin:10px 0}
+.modal-body p,.modal-body li{color:#b6c9da;font-size:13px}
+.close{
+  position:absolute;right:13px;top:13px;z-index:2;
+  width:37px;height:37px;border-radius:50%;border:1px solid var(--line);
+  background:#07111f;color:white;font-size:20px
+}
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);
+  background:#153c51;border:1px solid var(--cyan);padding:12px 20px;
+  border-radius:9px;z-index:300;opacity:0;transition:.3s;
+  pointer-events:none;font-size:13px
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.search-wrap{display:flex;gap:10px;max-width:500px}
+.search-wrap .search-input{flex:1}
+@media(max-width:850px){
+  .nav-links{display:none;position:absolute;top:76px;left:0;right:0;
+    background:#0b1b30;padding:22px;flex-direction:column;align-items:flex-start}
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .feature-grid,.event-grid,.people-grid,.notice-grid{grid-template-columns:repeat(2,1fr)}
+  .hero{min-height:680px}
+}
+@media(max-width:600px){
+  .section{padding:70px 0}
+  .hero{padding-top:130px;min-height:680px}
+  .hero h1{letter-spacing:-2px}
+  .hero-desc{font-size:15px}
+  .hero-meta{gap:20px}
+  .feature-grid,.event-grid,.people-grid,.notice-grid,.places-grid{grid-template-columns:1fr}
+  .chat-layout{grid-template-columns:1fr}
+  .chat-sidebar{display:none}
+  .place-img{height:200px}
+  .cta{padding:45px 20px}
+  .nav-actions .btn{display:none}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">TSUKUBA Link</div>
-  <nav>
-    <a href="#about" data-ja="サービス紹介" data-en="About">サービス紹介</a>
-    <a href="#events" data-ja="イベント" data-en="Events">イベント</a>
-    <a href="#people" data-ja="友達を探す" data-en="Find people">友達を探す</a>
-    <a href="#exchange" data-ja="交流スポット" data-en="Places">交流スポット</a>
-    <a href="#chat" data-ja="チャット" data-en="Chat">チャット</a>
-  </nav>
-  <button class="lang" onclick="toggleLanguage()">EN / 日本語</button>
+  <div class="container nav">
+    <a href="#home" class="logo">TSUKUBA<span> Link.</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about" data-ja="特徴" data-en="About">特徴</a>
+      <a href="#exchange" data-ja="交流スポット" data-en="Places">交流スポット</a>
+      <a href="#events" data-ja="イベント" data-en="Events">イベント</a>
+      <a href="#people" data-ja="交流相手" data-en="People">交流相手</a>
+      <a href="#chat" data-ja="チャット" data-en="Chat">チャット</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-btn" onclick="toggleLanguage()">EN / JP</button>
+      <a href="#events" class="btn btn-primary" data-ja="交流を始める ↗" data-en="Explore ↗">交流を始める ↗</a>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+  </div>
 </header>
 
-<div class="hero">
-  <small>CONNECT PEOPLE, CONNECT CULTURES</small>
-  <h1 data-ja="つくばから、世界とつながる。" data-en="Connect the world from Tsukuba.">つくばから、世界とつながる。</h1>
-  <p data-ja="国籍や言語をこえて、新しい友達や文化と出会おう。"
-     data-en="Meet new friends and cultures beyond borders and languages.">国籍や言語をこえて、新しい友達や文化と出会おう。</p>
-  <div class="hero-actions">
-    <button onclick="location.href='#people'" data-ja="友達を探す" data-en="Find friends">友達を探す</button>
-    <button class="secondary" onclick="location.href='#events'" data-ja="イベントを見る" data-en="Explore events">イベントを見る</button>
-  </div>
-</div>
-
-<section id="about">
-  <h2 class="section-title" data-ja="TSUKUBA Linkとは？" data-en="What is TSUKUBA Link?">TSUKUBA Linkとは？</h2>
-  <p class="sub" data-ja="つくばに住む人と、つくばに来た外国人をつなぐ交流プラットフォーム。"
-     data-en="A platform connecting local people and international residents in Tsukuba.">つくばに住む人と、つくばに来た外国人をつなぐ交流プラットフォーム。</p>
-  <div class="grid">
-    <div class="card"><span class="tag">01</span><h3 data-ja="友達を見つける" data-en="Find friends">友達を見つける</h3><p data-ja="趣味や興味が合う人を探して交流できる。" data-en="Meet people who share your interests.">趣味や興味が合う人を探して交流できる。</p></div>
-    <div class="card"><span class="tag">02</span><h3 data-ja="イベントに参加" data-en="Join events">イベントに参加</h3><p data-ja="国際交流やスポーツなどのイベントを見つけよう。" data-en="Discover international, sports and cultural events.">国際交流やスポーツなどのイベントを見つけよう。</p></div>
-    <div class="card"><span class="tag">03</span><h3 data-ja="文化を知る" data-en="Discover cultures">文化を知る</h3><p data-ja="言葉や文化の違いを楽しみながら学ぼう。" data-en="Learn about different languages and cultures.">言葉や文化の違いを楽しみながら学ぼう。</p></div>
-  </div>
-</section>
-
-<section id="events">
-  <h2 class="section-title" data-ja="交流イベント" data-en="Exchange Events">交流イベント</h2>
-  <p class="sub" data-ja="気になるイベントを探して、参加してみよう！" data-en="Find an event and join the fun!">気になるイベントを探して、参加してみよう！</p>
-  <input id="eventSearch" placeholder="イベント名で検索 / Search events" oninput="renderEvents()">
-  <div class="filters" id="eventFilters">
-    <button class="active" onclick="setFilter('all',this)">すべて</button>
-    <button onclick="setFilter('交流',this)">国際交流</button>
-    <button onclick="setFilter('科学',this)">科学</button>
-    <button onclick="setFilter('スポーツ',this)">スポーツ</button>
-    <button onclick="setFilter('文化',this)">文化</button>
-  </div>
-  <div class="grid" id="eventList"></div>
-  <p class="status">※イベントはサンプルです。開催日時・場所は実際の主催者情報を確認してね。</p>
-</section>
-
-<!-- 新しい交流スポット紹介 -->
-<section id="exchange">
-  <h2 class="section-title" data-ja="つくばの交流スポット" data-en="Exchange Places in Tsukuba">つくばの交流スポット</h2>
-  <p class="sub" data-ja="つくばのいろいろな場所で、新しい友達や文化に出会おう！気になる場所の詳細を見てみよう。"
-     data-en="Discover new friends and cultures around Tsukuba. Explore each place!">つくばのいろいろな場所で、新しい友達や文化に出会おう！気になる場所の詳細を見てみよう。</p>
-  <div class="grid" id="placeList"></div>
-  <p class="status" data-ja="※写真はイメージです。施設の最新情報・利用条件は各施設の公式情報を確認してね。"
-     data-en="Images are illustrative. Please check each facility's official information before visiting.">※写真はイメージです。施設の最新情報・利用条件は各施設の公式情報を確認してね。</p>
-</section>
-
-<!-- 詳細表示モーダル -->
-<div id="placeModal" class="place-modal hidden" onclick="closePlaceOutside(event)">
-  <div class="modal-box">
-    <button class="close-button" onclick="closePlace()" aria-label="閉じる">×</button>
-    <img id="modalImage" src="" alt="">
-    <div class="modal-content">
-      <span class="tag" id="modalTag"></span>
-      <h2 id="modalTitle"></h2>
-      <p id="modalDescription"></p>
-      <h3 data-ja="ここはどんな場所？" data-en="About this place">ここはどんな場所？</h3>
-      <p id="modalAbout"></p>
-      <h3 data-ja="ここでできる交流" data-en="What you can do">ここでできる交流</h3>
-      <p id="modalActivities"></p>
-      <h3 data-ja="アクセス・場所" data-en="Location and access">アクセス・場所</h3>
-      <p id="modalAccess"></p>
-      <div class="detail-actions">
-        <button onclick="closePlace()" data-ja="スポット一覧に戻る" data-en="Back to places">スポット一覧に戻る</button>
-        <button class="secondary" onclick="location.href='#events';closePlace()" data-ja="イベントを見る" data-en="View events">イベントを見る</button>
+<main>
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">SCIENCE CITY × GLOBAL COMMUNITY</div>
+      <h1>
+        <span data-ja="つくばから、" data-en="Connect the">つくばから、</span>
+        <span class="gradient-text" data-ja="世界とつながる。" data-en="World from Tsukuba.">世界とつながる。</span>
+      </h1>
+      <p class="hero-desc" data-ja="言葉や文化の違いを越えて、新しい友達と出会おう。TSUKUBA Linkは、つくばに暮らす人々をつなぐ国際交流プラットフォーム。" data-en="Meet new friends beyond language and cultural barriers. TSUKUBA Link connects people living in Tsukuba through international exchange.">
+        言葉や文化の違いを越えて、新しい友達と出会おう。TSUKUBA Linkは、つくばに暮らす人々をつなぐ国際交流プラットフォーム。
+      </p>
+      <div class="hero-buttons">
+        <a href="#events" class="btn btn-primary" data-ja="イベントを探す ↗" data-en="Find Events ↗">イベントを探す ↗</a>
+        <a href="#about" class="btn" data-ja="TSUKUBA Linkについて" data-en="Discover TSUKUBA Link">TSUKUBA Linkについて</a>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-item"><strong>01</strong><small>CONNECT</small></div>
+        <div class="meta-item"><strong>02</strong><small>EXPERIENCE</small></div>
+        <div class="meta-item"><strong>03</strong><small>DISCOVER</small></div>
       </div>
     </div>
   </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span><b>●</b> CONNECT PEOPLE</span><span>● CONNECT CULTURES</span>
+    <span><b>●</b> DISCOVER TSUKUBA</span><span>● SHARE EXPERIENCES</span>
+    <span><b>●</b> CONNECT PEOPLE</span><span>● CONNECT CULTURES</span>
+    <span><b>●</b> DISCOVER TSUKUBA</span><span>● SHARE EXPERIENCES</span>
+  </div>
 </div>
 
-<section id="people">
-  <h2 class="section-title" data-ja="友達を探そう" data-en="Find new friends">友達を探そう</h2>
-  <p class="sub" data-ja="興味のあることから、交流したい人を見つけよう。" data-en="Find people through shared interests.">興味のあることから、交流したい人を見つけよう。</p>
-  <input id="peopleSearch" placeholder="趣味・興味で検索 / Search interests" oninput="renderPeople()">
-  <div class="grid" id="peopleList"></div>
-  <p class="status">※表示されるプロフィールは機能紹介用のサンプルです。実在する利用者ではありません。</p>
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">WHY TSUKUBA LINK</div>
+      <h2 data-ja="つながることで、<span class='gradient-text'>世界が広がる。</span>" data-en="Connections make the <span class='gradient-text'>world bigger.</span>">つながることで、<span class="gradient-text">世界が広がる。</span></h2>
+      <p data-ja="つくばには、世界中から多くの人が集まっている。その出会いを、もっと身近に、もっと楽しく。" data-en="People from all over the world come to Tsukuba. Let's make those encounters easier and more exciting.">つくばには、世界中から多くの人が集まっている。その出会いを、もっと身近に、もっと楽しく。</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <div class="feature-icon">⌘</div>
+        <h3 data-ja="趣味でつながる" data-en="Connect by Interests">趣味でつながる</h3>
+        <p data-ja="好きなことや興味のあることから、気の合う友達を見つけよう。" data-en="Find people who share your hobbies and interests.">好きなことや興味のあることから、気の合う友達を見つけよう。</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">◈</div>
+        <h3 data-ja="イベントに参加" data-en="Join Events">イベントに参加</h3>
+        <p data-ja="国際交流カフェやスポーツなど、いろいろなイベントを見つけよう。" data-en="Discover international cafes, sports and other events.">国際交流カフェやスポーツなど、いろいろなイベントを見つけよう。</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">⌁</div>
+        <h3 data-ja="言葉の壁を越える" data-en="Break Language Barriers">言葉の壁を越える</h3>
+        <p data-ja="翻訳サポートを活用して、違う言語の人とも交流しよう。" data-en="Use translation support to communicate across languages.">翻訳サポートを活用して、違う言語の人とも交流しよう。</p>
+      </article>
+    </div>
+  </div>
 </section>
 
-<section id="chat">
-  <h2 class="section-title" data-ja="チャット・翻訳" data-en="Chat & Translation">チャット・翻訳</h2>
-  <p class="sub" data-ja="言葉が違っても、気軽にコミュニケーション。" data-en="Communicate even when you speak different languages.">言葉が違っても、気軽にコミュニケーション。</p>
-  <div class="grid">
-    <div class="card">
-      <h3 data-ja="チャット体験" data-en="Chat demo">チャット体験</h3>
-      <div class="chatbox" id="chatBox">
-        <div class="message">こんにちは！つくばへようこそ！</div>
-        <div class="message me">Hello! Nice to meet you!</div>
+<section class="section dark-section" id="exchange">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">EXPLORE TSUKUBA</div>
+      <h2 data-ja="つくばの<span class='gradient-text'>交流スポット。</span>" data-en="Explore <span class='gradient-text'>Tsukuba.</span>">つくばの<span class="gradient-text">交流スポット。</span></h2>
+      <p data-ja="つくばの魅力的な場所を知って、新しい交流のきっかけを見つけよう。" data-en="Discover exciting places in Tsukuba and find new opportunities to connect.">つくばの魅力的な場所を知って、新しい交流のきっかけを見つけよう。</p>
+    </div>
+    <div class="places-grid" id="placesGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="events">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">UPCOMING EXPERIENCES</div>
+      <h2 data-ja="イベントから、<span class='gradient-text'>つながろう。</span>" data-en="Meet through <span class='gradient-text'>Events.</span>">イベントから、<span class="gradient-text">つながろう。</span></h2>
+      <p data-ja="気になるイベントを見つけて、新しい友達や文化に出会おう。" data-en="Find an event and meet new people and cultures.">気になるイベントを見つけて、新しい友達や文化に出会おう。</p>
+    </div>
+    <div class="search-wrap">
+      <input class="search-input" id="eventSearch" placeholder="イベントを検索..." oninput="renderEvents()">
+    </div>
+    <div class="filters" id="eventFilters">
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">すべて</button>
+      <button class="filter-btn" data-filter="交流" onclick="setFilter('交流',this)">国際交流</button>
+      <button class="filter-btn" data-filter="文化" onclick="setFilter('文化',this)">文化</button>
+      <button class="filter-btn" data-filter="スポーツ" onclick="setFilter('スポーツ',this)">スポーツ</button>
+      <button class="filter-btn" data-filter="科学" onclick="setFilter('科学',this)">科学</button>
+    </div>
+    <div class="event-grid" id="eventGrid"></div>
+    <p class="muted" style="font-size:11px;margin-top:18px">※イベントはデモ用のサンプルです。実際の開催予定ではありません。</p>
+  </div>
+</section>
+
+<section class="section dark-section" id="people">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">MEET THE COMMUNITY</div>
+      <h2 data-ja="新しい友達を<span class='gradient-text'>見つけよう。</span>" data-en="Find your <span class='gradient-text'>Community.</span>">新しい友達を<span class="gradient-text">見つけよう。</span></h2>
+      <p data-ja="いろいろな国や地域の人と、好きなことを通じてつながろう。" data-en="Connect with people from different countries through shared interests.">いろいろな国や地域の人と、好きなことを通じてつながろう。</p>
+    </div>
+    <div class="people-grid" id="peopleGrid"></div>
+    <p class="muted" style="font-size:11px;margin-top:18px">※プロフィールはデモ用の架空データです。</p>
+  </div>
+</section>
+
+<section class="section" id="chat">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">COMMUNICATION SPACE</div>
+      <h2 data-ja="言葉を越えて、<span class='gradient-text'>会話しよう。</span>" data-en="Talk beyond <span class='gradient-text'>Languages.</span>">言葉を越えて、<span class="gradient-text">会話しよう。</span></h2>
+      <p data-ja="メッセージを送って、交流のイメージを体験してみよう。" data-en="Send a message and experience a chat demo.">メッセージを送って、交流のイメージを体験してみよう。</p>
+    </div>
+    <div class="chat-layout">
+      <aside class="chat-sidebar">
+        <div class="eyebrow">DEMO CONTACTS</div>
+        <div class="chat-user"><div class="avatar">A</div><div><strong>Alex</strong><small>English / 日本語</small></div></div>
+        <div class="chat-user"><div class="avatar">M</div><div><strong>Mei</strong><small>中文 / 日本語</small></div></div>
+        <div class="chat-user"><div class="avatar">R</div><div><strong>Ryan</strong><small>English</small></div></div>
+      </aside>
+      <div class="chat-window">
+        <div class="chat-top">Alex <span class="tag" style="float:right">DEMO CHAT</span></div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="bubble">Hello! Nice to meet you.</div>
+          <div class="bubble mine">こんにちは！よろしく！</div>
+          <div class="bubble">Do you like exploring Tsukuba?</div>
+        </div>
+        <div class="translation">翻訳サポートのデモ：入力した日本語を簡単な英語に変換して表示できるよ。</div>
+        <div class="chat-compose">
+          <input id="chatInput" placeholder="メッセージを入力..." onkeydown="if(event.key==='Enter')sendMessage()">
+          <button onclick="sendMessage()">送信</button>
+        </div>
       </div>
-      <input id="chatInput" placeholder="メッセージを入力 / Type a message">
-      <button onclick="sendMessage()" data-ja="送信" data-en="Send">送信</button>
-      <p class="status">※これは画面上のデモです。相手に実際に届くチャットではありません。</p>
     </div>
-    <div class="card">
-      <h3 data-ja="翻訳おためし" data-en="Translation demo">翻訳おためし</h3>
-      <label data-ja="日本語を入力" data-en="Enter Japanese">日本語を入力</label>
-      <textarea id="translateInput" placeholder="こんにちは！"></textarea>
-      <button onclick="translateDemo()" data-ja="翻訳する" data-en="Translate">翻訳する</button>
-      <div class="notice" id="translationResult">ここに翻訳結果が表示されるよ。</div>
-      <p class="status">※現在は簡単な例文のみ対応。自由な文章の自動翻訳には翻訳サービスとの接続が必要です。</p>
+    <p class="muted" style="font-size:11px;margin-top:15px">※現在のチャットは画面上だけのデモです。実際の相手には届きません。</p>
+  </div>
+</section>
+
+<section class="section dark-section" id="notices">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">LATEST INFORMATION</div>
+      <h2 data-ja="最新の<span class='gradient-text'>お知らせ。</span>" data-en="Latest <span class='gradient-text'>Updates.</span>">最新の<span class="gradient-text">お知らせ。</span></h2>
+      <p data-ja="TSUKUBA Linkからのお知らせや、交流に役立つ情報。" data-en="News and useful information from TSUKUBA Link.">TSUKUBA Linkからのお知らせや、交流に役立つ情報。</p>
+    </div>
+    <div class="notice-grid">
+      <article class="notice-card"><small>WELCOME</small><h3>TSUKUBA Linkへようこそ！</h3><p>つくばで新しい交流を始めよう。</p></article>
+      <article class="notice-card"><small>COMMUNITY</small><h3>交流イベントをチェック</h3><p>イベントページから気になる企画を探してみよう。</p></article>
+      <article class="notice-card"><small>EXPLORE</small><h3>つくばのスポットを発見</h3><p>交流スポットページで、つくばの魅力を見つけよう。</p></article>
     </div>
   </div>
 </section>
 
-<section id="notices">
-  <h2 class="section-title" data-ja="お知らせ" data-en="Announcements">お知らせ</h2>
-  <div class="notice" data-ja="TSUKUBA Linkへようこそ！イベントや交流機能を順次追加していくよ。" data-en="Welcome to TSUKUBA Link! More events and features are coming soon.">TSUKUBA Linkへようこそ！イベントや交流機能を順次追加していくよ。</div>
-  <div class="notice" data-ja="イベントの開催情報は、主催者の最新情報を確認してね。" data-en="Please check with event organizers for the latest details.">イベントの開催情報は、主催者の最新情報を確認してね。</div>
-</section>
-
-<section id="business">
-  <h2 class="section-title" data-ja="地域のお店・企業のみなさまへ" data-en="For local businesses">地域のお店・企業のみなさまへ</h2>
-  <p class="sub" data-ja="つくばの人々や留学生に、お店やサービスを紹介する広告スペース。" data-en="An opportunity to introduce your business to local and international residents.">つくばの人々や留学生に、お店やサービスを紹介する広告スペース。</p>
-  <div class="ad">
-    <h3 data-ja="地域のお店の広告エリア" data-en="Local business advertisement">地域のお店の広告エリア</h3>
-    <p data-ja="飲食店・カフェ・イベント会場などの情報を掲載予定！" data-en="Restaurants, cafes and event venues can be featured here.">飲食店・カフェ・イベント会場などの情報を掲載予定！</p>
-    <span class="status">広告掲載の受付はまだ開始していません。</span>
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <div class="eyebrow">YOUR NEXT CONNECTION STARTS HERE</div>
+      <h2 data-ja="つくばで、世界と出会おう。" data-en="Meet the World in Tsukuba.">つくばで、世界と出会おう。</h2>
+      <p class="muted" data-ja="小さな出会いが、新しい世界につながる。" data-en="A small encounter can open up a whole new world.">小さな出会いが、新しい世界につながる。</p>
+      <a href="#events" class="btn btn-primary" data-ja="交流を始める ↗" data-en="Start Connecting ↗">交流を始める ↗</a>
+    </div>
   </div>
 </section>
+</main>
 
 <footer>
-  <h2>TSUKUBA Link</h2>
-  <p data-ja="つくばから、世界とつながる。" data-en="Connect the world from Tsukuba.">つくばから、世界とつながる。</p>
-  <p>© TSUKUBA Link</p>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <a href="#home" class="logo">TSUKUBA<span> Link.</span></a>
+        <p>Connect People, Connect Cultures.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a><a href="#exchange">Places</a>
+        <a href="#events">Events</a><a href="#people">People</a>
+        <a href="#chat">Chat</a>
+      </div>
+    </div>
+    <p style="margin-top:30px">© 2026 TSUKUBA Link. Demo website.</p>
+  </div>
 </footer>
+
+<div class="modal" id="placeModal" onclick="closePlaceOutside(event)">
+  <div class="modal-box">
+    <button class="close" onclick="closePlace()">×</button>
+    <img id="modalImage" src="" alt="">
+    <div class="modal-body">
+      <div class="eyebrow" id="modalCategory"></div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription"></p>
+      <h3>おすすめの活動</h3>
+      <ul id="modalActivities"></ul>
+      <p id="modalAccess"></p>
+      <button class="btn btn-primary" onclick="closePlace()">閉じる</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
 let language="ja";
 let currentFilter="all";
 
-const events=[
- {id:1,category:"交流",name:"国際交流カフェ",en:"International Cafe",date:"開催日未定",place:"つくば市内（予定）",desc:"お茶を飲みながら、いろいろな国の人と話そう！",capacity:20},
- {id:2,category:"科学",name:"科学交流イベント",en:"Science Exchange",date:"開催日未定",place:"つくばエキスポセンター（予定）",desc:"科学や宇宙、ロボットについて一緒に楽しもう！",capacity:30},
- {id:3,category:"スポーツ",name:"スポーツ交流会",en:"Sports Meetup",date:"開催日未定",place:"つくば市内（予定）",desc:"スポーツを通して、国籍をこえて友達になろう！",capacity:40},
- {id:4,category:"文化",name:"世界の料理交流会",en:"World Food Meetup",date:"開催日未定",place:"つくば市内（予定）",desc:"いろいろな国の料理や食文化を知ろう！",capacity:25}
+const places=[
+ {name:"つくばエキスポセンター",en:"Tsukuba Expo Center",category:"SCIENCE",
+  image:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80",
+  desc:"科学技術を楽しく体験できる、つくばを代表する科学施設。展示やプラネタリウムを通して、世界の人と科学について話してみよう。",
+  activities:["科学展示を一緒に見学","宇宙やロボットについて話す","プラネタリウムを楽しむ"],
+  access:"アクセス：つくば駅から徒歩圏内。営業時間・利用条件は公式情報を確認してね。",
+  enDesc:"A science facility where visitors can enjoy technology through exhibitions and a planetarium.",
+  enActivities:["Explore science exhibits","Talk about space and robotics","Enjoy the planetarium"]},
+ {name:"筑波大学",en:"University of Tsukuba",category:"CAMPUS",
+  image:"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=80",
+  desc:"国内外から学生や研究者が集まる大学。学びや研究、文化の違いについて交流するきっかけが見つかるかも。",
+  activities:["学生同士の交流","語学や文化について話す","大学周辺を散策する"],
+  access:"アクセス：つくば駅からバスなど。学内施設の利用には制限がある場合があるよ。",
+  enDesc:"A university community where students and researchers from around the world gather.",
+  enActivities:["Meet students","Talk about languages and cultures","Explore the campus area"]},
+ {name:"つくばセンター広場",en:"Tsukuba Center Square",category:"COMMUNITY",
+  image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=80",
+  desc:"つくば駅近くにある、人が集まりやすい広場。イベントや待ち合わせなど、交流のスタート地点にぴったり。",
+  activities:["交流イベントの開催","待ち合わせ・自己紹介","地域イベントへの参加"],
+  access:"アクセス：つくば駅から徒歩すぐ。イベント開催時は施設の利用条件を確認してね。",
+  enDesc:"A public square near Tsukuba Station, suitable for meeting and community events.",
+  enActivities:["Join community events","Meet up with friends","Take part in local activities"]},
+ {name:"筑波山",en:"Mount Tsukuba",category:"NATURE",
+  image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80",
+  desc:"自然を楽しみながら交流できる、つくばのシンボル。登山や景色を楽しみながら、会話を深めてみよう。",
+  activities:["ハイキング","自然や景色の写真撮影","山頂での交流"],
+  access:"アクセス：つくば駅からバスなど。天候や登山道の状況を事前に確認してね。",
+  enDesc:"A famous mountain in Tsukuba where visitors can enjoy nature and hiking together.",
+  enActivities:["Go hiking","Take nature photos","Enjoy the view together"]}
 ];
 
-const places=[
- {
-  id:0,
-  name:"つくばエキスポセンター",
-  en:"Tsukuba Expo Center",
-  category:"科学・体験",
-  categoryEn:"Science & Discovery",
-  image:"https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1000",
-  short:"科学や宇宙について楽しく学べる施設。",
-  shortEn:"A place to explore science and space.",
-  description:"科学や技術について、見て・触れて・体験しながら学べる施設。つくばらしい科学の魅力を楽しめるスポットだよ。",
-  descriptionEn:"Explore science and technology through exhibits and hands-on experiences. It is a great place to discover Tsukuba's science culture.",
-  activities:"展示を一緒に見て感想を話したり、科学の体験をしたり、プラネタリウムを楽しんだりできるよ。科学が好きな人同士で交流するのにぴったり！",
-  activitiesEn:"Explore exhibits together, share your thoughts, try hands-on activities and enjoy the planetarium. It is ideal for people interested in science.",
-  access:"茨城県つくば市吾妻2-9。つくば駅から徒歩でアクセスできるエリアにあるよ。開館日や入館料は公式情報を確認してね。",
-  accessEn:"Located at 2-9 Azuma, Tsukuba, Ibaraki. It is within walking distance of Tsukuba Station. Check the official website for opening days and admission fees."
- },
- {
-  id:1,
-  name:"筑波大学",
-  en:"University of Tsukuba",
-  category:"大学・学び",
-  categoryEn:"University & Learning",
-  image:"https://images.unsplash.com/photo-1562774053-701939374585?w=1000",
-  short:"国内外の学生が集まる、国際色豊かな大学。",
-  shortEn:"An international university with students from around the world.",
-  description:"多くの学生や研究者が集まる、つくばを代表する大学。さまざまな国や地域から人が集まり、学びや研究が行われているよ。",
-  descriptionEn:"One of Tsukuba's major universities, bringing together students and researchers from many countries and regions.",
-  activities:"言語交換やキャンパス周辺での交流会、学生同士の文化紹介などが考えられるよ。大学の施設を利用する場合は、利用ルールや許可を確認しよう。",
-  activitiesEn:"Possible activities include language exchange, meetups around campus and cultural sharing. Check campus rules and permissions before using university facilities.",
-  access:"茨城県つくば市天王台1-1-1。つくば駅からバスなどでアクセスできるよ。キャンパス内の見学・利用条件は大学の案内を確認してね。",
-  accessEn:"Located at 1-1-1 Tennodai, Tsukuba, Ibaraki. Accessible by bus from Tsukuba Station. Check the university's guidance for campus visits and facility use."
- },
- {
-  id:2,
-  name:"つくばセンター広場",
-  en:"Tsukuba Center Square",
-  category:"イベント・交流",
-  categoryEn:"Events & Community",
-  image:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1000",
-  short:"人が集まり、イベントなどを楽しめる場所。",
-  shortEn:"A public gathering place for events and community activities.",
-  description:"つくば駅周辺にある、人が集まりやすい広場。駅や商業施設にも近く、待ち合わせやイベントの会場候補として考えられるよ。",
-  descriptionEn:"A public square near Tsukuba Station, close to shops and other facilities. It can be a convenient meeting point or a possible event venue.",
-  activities:"国際交流イベントやミニ文化紹介、友達との待ち合わせなどに活用できるよ。イベントを開催するときは、事前に施設・管理者へ利用条件を確認しよう。",
-  activitiesEn:"It could be used for international exchange events, cultural introductions or meetups. Ask the site manager about permission and conditions before organizing an event.",
-  access:"つくば駅周辺。駅から歩いて行ける場所だよ。イベント利用の可否やルールは事前に確認してね。",
-  accessEn:"Near Tsukuba Station and accessible on foot. Check in advance whether event use is permitted and what rules apply."
- },
- {
-  id:3,
-  name:"筑波山",
-  en:"Mount Tsukuba",
-  category:"自然・体験",
-  categoryEn:"Nature & Outdoor",
-  image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000",
-  short:"自然や景色を楽しめる、つくばのシンボル。",
-  shortEn:"A symbol of Tsukuba with beautiful nature and views.",
-  description:"つくばを代表する自然スポット。登山やハイキング、景色を楽しむことができる場所だよ。季節によって違った自然の表情を楽しめるよ。",
-  descriptionEn:"A well-known natural landmark in Tsukuba. Visitors can enjoy hiking, mountain scenery and seasonal landscapes.",
-  activities:"グループでハイキングをしたり、自然や日本の山の文化について話したりできるよ。体力や天候に合わせて、安全なコースを選ぼう。",
-  activitiesEn:"Groups can hike together and talk about nature and Japanese mountain culture. Choose a safe route based on fitness and weather conditions.",
-  access:"茨城県つくば市。つくば駅周辺からバスなどで向かえるよ。登山ルートや運行情報、天候を事前に確認してね。",
-  accessEn:"Located in Tsukuba, Ibaraki. Buses are available from the Tsukuba area. Check hiking routes, transport schedules and weather before visiting."
- }
+const events=[
+ {title:"国際交流カフェ",en:"International Exchange Cafe",category:"交流",date:"日程調整中",place:"つくば市内",people:18,limit:30,desc:"コーヒーを飲みながら、いろいろな国の人と気軽に話そう。"},
+ {title:"世界の料理交流会",en:"World Food Meetup",category:"文化",date:"日程調整中",place:"つくば市内",people:24,limit:40,desc:"世界の料理や食文化を紹介し合う交流イベント。"},
+ {title:"科学体験交流会",en:"Science Experience Meetup",category:"科学",date:"日程調整中",place:"つくばエキスポセンター周辺",people:20,limit:40,desc:"科学や宇宙、ロボットをテーマに交流しよう。"},
+ {title:"スポーツ交流デー",en:"International Sports Day",category:"スポーツ",date:"日程調整中",place:"つくば市内",people:32,limit:50,desc:"スポーツを通じて、言葉を越えて仲良くなろう。"},
+ {title:"日本文化体験",en:"Japanese Culture Workshop",category:"文化",date:"日程調整中",place:"つくば市内",people:15,limit:25,desc:"日本の文化や習慣を体験しながら交流しよう。"},
+ {title:"つくばまち歩き",en:"Tsukuba City Walk",category:"交流",date:"日程調整中",place:"つくば駅周辺",people:12,limit:20,desc:"つくばの街を歩きながら、おすすめスポットを発見しよう。"}
 ];
 
 const people=[
- {name:"留学生 A",country:"海外出身",interests:["科学","日本語","旅行"]},
- {name:"留学生 B",country:"海外出身",interests:["料理","音楽","スポーツ"]},
- {name:"地域の学生 C",country:"日本",interests:["英語","ゲーム","科学"]},
- {name:"地域の人 D",country:"日本",interests:["文化","旅行","料理"]}
+ {name:"Alex",country:"アメリカ / USA",initial:"A",languages:"English・日本語",interests:["科学","ゲーム","旅行"]},
+ {name:"Mei",country:"中国 / China",initial:"M",languages:"中文・日本語・English",interests:["料理","音楽","アニメ"]},
+ {name:"Ryan",country:"カナダ / Canada",initial:"R",languages:"English・Français",interests:["スポーツ","映画","自然"]},
+ {name:"Sofia",country:"スペイン / Spain",initial:"S",languages:"Español・English",interests:["文化","旅行","写真"]},
+ {name:"Yuki",country:"日本 / Japan",initial:"Y",languages:"日本語・English",interests:["ゲーム","科学","カフェ"]},
+ {name:"Liam",country:"オーストラリア / Australia",initial:"L",languages:"English・日本語",interests:["音楽","スポーツ","旅行"]}
 ];
 
-function joined(){
- try{return JSON.parse(localStorage.getItem("tsukubaJoined")||"[]")}catch(e){return []}
+function renderPlaces(){
+ const grid=document.getElementById("placesGrid");
+ grid.innerHTML=places.map((p,i)=>`
+ <article class="place-card" onclick="showPlace(${i})">
+  <div class="place-img"><img src="${p.image}" alt="${p.name}" loading="lazy"></div>
+  <div class="place-content">
+   <span class="tag">${p.category}</span>
+   <h3>${language==="ja"?p.name:p.en}</h3>
+   <p>${language==="ja"?p.desc:p.enDesc}</p>
+   <span class="detail-link">${language==="ja"?"詳細を見る ↗":"VIEW DETAILS ↗"}</span>
+  </div>
+ </article>`).join("");
 }
+function showPlace(i){
+ const p=places[i];
+ document.getElementById("modalImage").src=p.image;
+ document.getElementById("modalTitle").textContent=language==="ja"?p.name:p.en;
+ document.getElementById("modalCategory").textContent=p.category;
+ document.getElementById("modalDescription").textContent=language==="ja"?p.desc:p.enDesc;
+ document.getElementById("modalActivities").innerHTML=(language==="ja"?p.activities:p.enActivities).map(x=>`<li>${x}</li>`).join("");
+ document.getElementById("modalAccess").textContent=language==="ja"?p.access:"Please check official information for access, opening hours and usage conditions.";
+ document.getElementById("placeModal").classList.add("show");
+}
+function closePlace(){document.getElementById("placeModal").classList.remove("show")}
+function closePlaceOutside(e){if(e.target.id==="placeModal")closePlace()}
 
 function renderEvents(){
- const search=document.getElementById("eventSearch").value.toLowerCase();
- const joinedIds=joined();
- const list=events.filter(e=>
-  (currentFilter==="all"||e.category===currentFilter)&&
-  (e.name.toLowerCase().includes(search)||e.en.toLowerCase().includes(search)||e.desc.toLowerCase().includes(search))
- );
- document.getElementById("eventList").innerHTML=list.map(e=>{
-  const isJoined=joinedIds.includes(e.id);
-  return `<div class="card">
+ const q=document.getElementById("eventSearch").value.toLowerCase();
+ const filtered=events.filter(e=>(currentFilter==="all"||e.category===currentFilter)&&
+ (e.title.toLowerCase().includes(q)||e.desc.toLowerCase().includes(q)||e.category.toLowerCase().includes(q)||e.en.toLowerCase().includes(q)));
+ document.getElementById("eventGrid").innerHTML=filtered.map(e=>{
+  const idx=events.indexOf(e);
+  const joined=localStorage.getItem("tsukuba_join_"+idx)==="yes";
+  return `<article class="event-card">
+   <div class="event-date">${e.date}</div>
+   <h3>${language==="ja"?e.title:e.en}</h3>
    <span class="tag">${e.category}</span>
-   <h3>${language==="ja"?e.name:e.en}</h3>
-   <p>${language==="ja"?e.desc:e.en}</p>
-   <div class="event-meta">${language==="ja"?"開催日":"Date"}：${e.date}<br>${language==="ja"?"場所":"Place"}：${e.place}</div>
-   <p class="count">${language==="ja"?"参加予定":"Interested"}：${isJoined?1:0}${language==="ja"?"人":" person"}（${language==="ja"?"この端末でのデモ表示":"demo on this device"}）</p>
-   <button class="${isJoined?"secondary":""}" onclick="toggleJoin(${e.id})">${isJoined?(language==="ja"?"参加を取り消す":"Cancel"):(language==="ja"?"参加する":"Join")}</button>
-  </div>`;
- }).join("")||(language==="ja"?"<p>該当するイベントはありません。</p>":"<p>No events found.</p>");
+   <p>${e.desc}</p>
+   <div class="event-info"><span>⌖ ${e.place}</span><span>◉ ${e.people+(joined?1:0)} / ${e.limit}人</span></div>
+   <div class="event-bottom"><small class="muted">${language==="ja"?"参加人数":"Participants"}: ${e.people+(joined?1:0)}</small>
+   <button class="join-btn" onclick="joinEvent(${idx})" ${joined?"disabled":""}>${joined?(language==="ja"?"参加済み":"Joined"):(language==="ja"?"参加する ＋":"Join ＋")}</button></div>
+  </article>`;
+ }).join("")||"<p class='muted'>該当するイベントが見つからないよ。</p>";
 }
-
-function setFilter(filter,button){
+function setFilter(filter,btn){
  currentFilter=filter;
- document.querySelectorAll("#eventFilters button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- renderEvents();
+ document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");renderEvents();
 }
-
-function toggleJoin(id){
- let ids=joined();
- if(ids.includes(id))ids=ids.filter(x=>x!==id);
- else ids.push(id);
- localStorage.setItem("tsukubaJoined",JSON.stringify(ids));
- renderEvents();
+function joinEvent(i){
+ if(localStorage.getItem("tsukuba_join_"+i)==="yes"){showToast("すでに参加済みだよ");return}
+ localStorage.setItem("tsukuba_join_"+i,"yes");
+ renderEvents();showToast("参加ボタンを記録したよ！");
 }
-
-function renderPlaces(){
- const list=document.getElementById("placeList");
- list.innerHTML=places.map((p,i)=>`
-  <div class="card place-card">
-   <img src="${p.image}" alt="${language==="ja"?p.name:p.en}" loading="lazy">
-   <div class="place-content">
-    <span class="tag">${language==="ja"?p.category:p.categoryEn}</span>
-    <h3>${language==="ja"?p.name:p.en}</h3>
-    <p>${language==="ja"?p.short:p.shortEn}</p>
-    <button class="detail-button" onclick="showPlace(${i})">${language==="ja"?"詳細を見る":"View details"}</button>
-   </div>
-  </div>
- `).join("");
-}
-
-function showPlace(index){
- const p=places[index];
- document.getElementById("modalImage").src=p.image;
- document.getElementById("modalImage").alt=language==="ja"?p.name:p.en;
- document.getElementById("modalTag").textContent=language==="ja"?p.category:p.categoryEn;
- document.getElementById("modalTitle").textContent=language==="ja"?p.name:p.en;
- document.getElementById("modalDescription").textContent=language==="ja"?p.short:p.shortEn;
- document.getElementById("modalAbout").textContent=language==="ja"?p.description:p.descriptionEn;
- document.getElementById("modalActivities").textContent=language==="ja"?p.activities:p.activitiesEn;
- document.getElementById("modalAccess").textContent=language==="ja"?p.access:p.accessEn;
- document.getElementById("placeModal").classList.remove("hidden");
- document.body.style.overflow="hidden";
-}
-
-function closePlace(){
- document.getElementById("placeModal").classList.add("hidden");
- document.body.style.overflow="";
-}
-
-function closePlaceOutside(event){
- if(event.target.id==="placeModal")closePlace();
-}
-
 function renderPeople(){
- const search=document.getElementById("peopleSearch").value.toLowerCase();
- const filtered=people.filter(p=>(p.name+p.country+p.interests.join(" ")).toLowerCase().includes(search));
- document.getElementById("peopleList").innerHTML=filtered.map(p=>`
- <div class="card people-card">
-  <span class="tag">${p.country}</span>
-  <h3>${p.name}</h3>
-  <p>興味・関心</p>
-  ${p.interests.map(i=>`<span class="tag">${i}</span>`).join("")}
-  <p><button class="secondary" onclick="alert('このプロフィールはサンプルです。実際のメッセージ機能は今後追加予定です。')">交流してみる</button></p>
- </div>`).join("")||"<p>該当する人はいません。</p>";
+ document.getElementById("peopleGrid").innerHTML=people.map(p=>`
+ <article class="person-card">
+  <div class="avatar">${p.initial}</div>
+  <h3>${p.name}</h3><div class="country">${p.country}</div>
+  <p>LANGUAGES：${p.languages}</p>
+  <div class="interests">${p.interests.map(x=>`<span>${x}</span>`).join("")}</div>
+ </article>`).join("");
 }
-
 function sendMessage(){
  const input=document.getElementById("chatInput");
- const value=input.value.trim();
- if(!value)return;
- const box=document.getElementById("chatBox");
- const message=document.createElement("div");
- message.className="message me";
- message.textContent=value;
- box.appendChild(message);
+ const value=input.value.trim();if(!value)return;
+ const box=document.getElementById("chatMessages");
+ const bubble=document.createElement("div");
+ bubble.className="bubble mine";bubble.textContent=value;
+ box.appendChild(bubble);input.value="";
  box.scrollTop=box.scrollHeight;
- input.value="";
 }
-
-function translateDemo(){
- const value=document.getElementById("translateInput").value.trim();
- const examples={
-  "こんにちは":"Hello!",
-  "ありがとう":"Thank you!",
-  "よろしくお願いします":"Nice to meet you!",
-  "おはよう":"Good morning!",
-  "こんばんは":"Good evening!",
-  "元気ですか？":"How are you?"
- };
- const result=examples[value]||"この文章の翻訳には、外部の翻訳サービスとの接続が必要です。";
- document.getElementById("translationResult").textContent=result;
-}
-
 function toggleLanguage(){
  language=language==="ja"?"en":"ja";
  document.documentElement.lang=language;
  document.querySelectorAll("[data-ja]").forEach(el=>{
-  el.textContent=el.dataset[language];
+  el.innerHTML=el.getAttribute("data-"+language);
  });
- document.getElementById("eventSearch").placeholder=language==="ja"?"イベント名で検索":"Search events";
- document.getElementById("peopleSearch").placeholder=language==="ja"?"趣味・興味で検索":"Search interests";
- document.getElementById("chatInput").placeholder=language==="ja"?"メッセージを入力":"Type a message";
- renderEvents();
- renderPeople();
- renderPlaces();
+ document.getElementById("eventSearch").placeholder=language==="ja"?"イベントを検索...":"Search events...";
+ renderPlaces();renderEvents();
+ showToast(language==="ja"?"日本語に切り替えたよ":"Switched to English");
 }
-
-renderEvents();
-renderPeople();
-renderPlaces();
+function toggleMenu(){document.getElementById("navLinks").classList.toggle("open")}
+document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("open")));
+function showToast(message){
+ const toast=document.getElementById("toast");toast.textContent=message;
+ toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2400);
+}
+renderPlaces();renderEvents();renderPeople();
 </script>
 </body>
 </html>
