@@ -11,7 +11,7 @@
 body{margin:0;font-family:Arial,"Noto Sans JP",sans-serif;color:var(--ink);background:#f6f9fc}
 header{background:white;padding:16px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #12345212}
 .logo{font-size:23px;font-weight:800;color:var(--blue)}
-nav{display:flex;gap:18px;flex-wrap:wrap}
+nav{display:flex;gap:15px;flex-wrap:wrap}
 nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:bold}
 button{cursor:pointer;border:0;border-radius:9px;padding:11px 17px;font-weight:bold;background:var(--blue);color:white}
 button:hover{opacity:.86}
@@ -47,7 +47,32 @@ label{font-weight:bold;font-size:14px}
 footer{background:var(--navy);color:white;text-align:center;padding:35px 15px}
 .hidden{display:none!important}
 .status{font-size:13px;color:#64788a}
-@media(max-width:650px){header{position:static}nav{gap:12px}.hero{padding:55px 5%}section{padding:40px 5%}}
+
+/* 交流スポット */
+.place-card{padding:0;overflow:hidden}
+.place-card img{width:100%;height:185px;object-fit:cover;display:block}
+.place-content{padding:20px}
+.place-content h3{margin:8px 0}
+.place-content p{line-height:1.7;color:#64788a;font-size:14px}
+.detail-button{width:100%;margin-top:8px}
+.place-modal{position:fixed;inset:0;background:#102b43b8;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+.modal-box{background:white;border-radius:18px;max-width:760px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-box img{width:100%;height:280px;object-fit:cover;display:block}
+.modal-content{padding:25px}
+.modal-content h2{color:var(--navy);margin-top:5px}
+.modal-content p{line-height:1.9}
+.modal-content h3{color:var(--blue);margin-bottom:5px}
+.close-button{position:absolute;right:13px;top:13px;background:white;color:var(--navy);border-radius:50%;width:42px;height:42px;padding:0;font-size:23px;box-shadow:0 2px 10px #0002}
+.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:650px){
+ header{position:static}
+ nav{gap:10px}
+ nav a{font-size:12px}
+ .hero{padding:55px 5%}
+ section{padding:40px 5%}
+ .modal-box img{height:200px}
+ .modal-content{padding:18px}
+}
 </style>
 </head>
 <body>
@@ -58,6 +83,7 @@ footer{background:var(--navy);color:white;text-align:center;padding:35px 15px}
     <a href="#about" data-ja="サービス紹介" data-en="About">サービス紹介</a>
     <a href="#events" data-ja="イベント" data-en="Events">イベント</a>
     <a href="#people" data-ja="友達を探す" data-en="Find people">友達を探す</a>
+    <a href="#exchange" data-ja="交流スポット" data-en="Places">交流スポット</a>
     <a href="#chat" data-ja="チャット" data-en="Chat">チャット</a>
   </nav>
   <button class="lang" onclick="toggleLanguage()">EN / 日本語</button>
@@ -97,8 +123,41 @@ footer{background:var(--navy);color:white;text-align:center;padding:35px 15px}
     <button onclick="setFilter('文化',this)">文化</button>
   </div>
   <div class="grid" id="eventList"></div>
-  <p class="status" id="eventStatus">※イベントはサンプルです。開催日時・場所は実際の主催者情報を確認してね。</p>
+  <p class="status">※イベントはサンプルです。開催日時・場所は実際の主催者情報を確認してね。</p>
 </section>
+
+<!-- 新しい交流スポット紹介 -->
+<section id="exchange">
+  <h2 class="section-title" data-ja="つくばの交流スポット" data-en="Exchange Places in Tsukuba">つくばの交流スポット</h2>
+  <p class="sub" data-ja="つくばのいろいろな場所で、新しい友達や文化に出会おう！気になる場所の詳細を見てみよう。"
+     data-en="Discover new friends and cultures around Tsukuba. Explore each place!">つくばのいろいろな場所で、新しい友達や文化に出会おう！気になる場所の詳細を見てみよう。</p>
+  <div class="grid" id="placeList"></div>
+  <p class="status" data-ja="※写真はイメージです。施設の最新情報・利用条件は各施設の公式情報を確認してね。"
+     data-en="Images are illustrative. Please check each facility's official information before visiting.">※写真はイメージです。施設の最新情報・利用条件は各施設の公式情報を確認してね。</p>
+</section>
+
+<!-- 詳細表示モーダル -->
+<div id="placeModal" class="place-modal hidden" onclick="closePlaceOutside(event)">
+  <div class="modal-box">
+    <button class="close-button" onclick="closePlace()" aria-label="閉じる">×</button>
+    <img id="modalImage" src="" alt="">
+    <div class="modal-content">
+      <span class="tag" id="modalTag"></span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription"></p>
+      <h3 data-ja="ここはどんな場所？" data-en="About this place">ここはどんな場所？</h3>
+      <p id="modalAbout"></p>
+      <h3 data-ja="ここでできる交流" data-en="What you can do">ここでできる交流</h3>
+      <p id="modalActivities"></p>
+      <h3 data-ja="アクセス・場所" data-en="Location and access">アクセス・場所</h3>
+      <p id="modalAccess"></p>
+      <div class="detail-actions">
+        <button onclick="closePlace()" data-ja="スポット一覧に戻る" data-en="Back to places">スポット一覧に戻る</button>
+        <button class="secondary" onclick="location.href='#events';closePlace()" data-ja="イベントを見る" data-en="View events">イベントを見る</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <section id="people">
   <h2 class="section-title" data-ja="友達を探そう" data-en="Find new friends">友達を探そう</h2>
@@ -166,6 +225,73 @@ const events=[
  {id:4,category:"文化",name:"世界の料理交流会",en:"World Food Meetup",date:"開催日未定",place:"つくば市内（予定）",desc:"いろいろな国の料理や食文化を知ろう！",capacity:25}
 ];
 
+const places=[
+ {
+  id:0,
+  name:"つくばエキスポセンター",
+  en:"Tsukuba Expo Center",
+  category:"科学・体験",
+  categoryEn:"Science & Discovery",
+  image:"https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1000",
+  short:"科学や宇宙について楽しく学べる施設。",
+  shortEn:"A place to explore science and space.",
+  description:"科学や技術について、見て・触れて・体験しながら学べる施設。つくばらしい科学の魅力を楽しめるスポットだよ。",
+  descriptionEn:"Explore science and technology through exhibits and hands-on experiences. It is a great place to discover Tsukuba's science culture.",
+  activities:"展示を一緒に見て感想を話したり、科学の体験をしたり、プラネタリウムを楽しんだりできるよ。科学が好きな人同士で交流するのにぴったり！",
+  activitiesEn:"Explore exhibits together, share your thoughts, try hands-on activities and enjoy the planetarium. It is ideal for people interested in science.",
+  access:"茨城県つくば市吾妻2-9。つくば駅から徒歩でアクセスできるエリアにあるよ。開館日や入館料は公式情報を確認してね。",
+  accessEn:"Located at 2-9 Azuma, Tsukuba, Ibaraki. It is within walking distance of Tsukuba Station. Check the official website for opening days and admission fees."
+ },
+ {
+  id:1,
+  name:"筑波大学",
+  en:"University of Tsukuba",
+  category:"大学・学び",
+  categoryEn:"University & Learning",
+  image:"https://images.unsplash.com/photo-1562774053-701939374585?w=1000",
+  short:"国内外の学生が集まる、国際色豊かな大学。",
+  shortEn:"An international university with students from around the world.",
+  description:"多くの学生や研究者が集まる、つくばを代表する大学。さまざまな国や地域から人が集まり、学びや研究が行われているよ。",
+  descriptionEn:"One of Tsukuba's major universities, bringing together students and researchers from many countries and regions.",
+  activities:"言語交換やキャンパス周辺での交流会、学生同士の文化紹介などが考えられるよ。大学の施設を利用する場合は、利用ルールや許可を確認しよう。",
+  activitiesEn:"Possible activities include language exchange, meetups around campus and cultural sharing. Check campus rules and permissions before using university facilities.",
+  access:"茨城県つくば市天王台1-1-1。つくば駅からバスなどでアクセスできるよ。キャンパス内の見学・利用条件は大学の案内を確認してね。",
+  accessEn:"Located at 1-1-1 Tennodai, Tsukuba, Ibaraki. Accessible by bus from Tsukuba Station. Check the university's guidance for campus visits and facility use."
+ },
+ {
+  id:2,
+  name:"つくばセンター広場",
+  en:"Tsukuba Center Square",
+  category:"イベント・交流",
+  categoryEn:"Events & Community",
+  image:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1000",
+  short:"人が集まり、イベントなどを楽しめる場所。",
+  shortEn:"A public gathering place for events and community activities.",
+  description:"つくば駅周辺にある、人が集まりやすい広場。駅や商業施設にも近く、待ち合わせやイベントの会場候補として考えられるよ。",
+  descriptionEn:"A public square near Tsukuba Station, close to shops and other facilities. It can be a convenient meeting point or a possible event venue.",
+  activities:"国際交流イベントやミニ文化紹介、友達との待ち合わせなどに活用できるよ。イベントを開催するときは、事前に施設・管理者へ利用条件を確認しよう。",
+  activitiesEn:"It could be used for international exchange events, cultural introductions or meetups. Ask the site manager about permission and conditions before organizing an event.",
+  access:"つくば駅周辺。駅から歩いて行ける場所だよ。イベント利用の可否やルールは事前に確認してね。",
+  accessEn:"Near Tsukuba Station and accessible on foot. Check in advance whether event use is permitted and what rules apply."
+ },
+ {
+  id:3,
+  name:"筑波山",
+  en:"Mount Tsukuba",
+  category:"自然・体験",
+  categoryEn:"Nature & Outdoor",
+  image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000",
+  short:"自然や景色を楽しめる、つくばのシンボル。",
+  shortEn:"A symbol of Tsukuba with beautiful nature and views.",
+  description:"つくばを代表する自然スポット。登山やハイキング、景色を楽しむことができる場所だよ。季節によって違った自然の表情を楽しめるよ。",
+  descriptionEn:"A well-known natural landmark in Tsukuba. Visitors can enjoy hiking, mountain scenery and seasonal landscapes.",
+  activities:"グループでハイキングをしたり、自然や日本の山の文化について話したりできるよ。体力や天候に合わせて、安全なコースを選ぼう。",
+  activitiesEn:"Groups can hike together and talk about nature and Japanese mountain culture. Choose a safe route based on fitness and weather conditions.",
+  access:"茨城県つくば市。つくば駅周辺からバスなどで向かえるよ。登山ルートや運行情報、天候を事前に確認してね。",
+  accessEn:"Located in Tsukuba, Ibaraki. Buses are available from the Tsukuba area. Check hiking routes, transport schedules and weather before visiting."
+ }
+];
+
 const people=[
  {name:"留学生 A",country:"海外出身",interests:["科学","日本語","旅行"]},
  {name:"留学生 B",country:"海外出身",interests:["料理","音楽","スポーツ"]},
@@ -176,6 +302,7 @@ const people=[
 function joined(){
  try{return JSON.parse(localStorage.getItem("tsukubaJoined")||"[]")}catch(e){return []}
 }
+
 function renderEvents(){
  const search=document.getElementById("eventSearch").value.toLowerCase();
  const joinedIds=joined();
@@ -188,19 +315,21 @@ function renderEvents(){
   return `<div class="card">
    <span class="tag">${e.category}</span>
    <h3>${language==="ja"?e.name:e.en}</h3>
-   <p>${e.desc}</p>
-   <div class="event-meta">開催日：${e.date}<br>場所：${e.place}</div>
-   <p class="count">参加予定：${isJoined?1:0}人（この端末でのデモ表示）</p>
+   <p>${language==="ja"?e.desc:e.en}</p>
+   <div class="event-meta">${language==="ja"?"開催日":"Date"}：${e.date}<br>${language==="ja"?"場所":"Place"}：${e.place}</div>
+   <p class="count">${language==="ja"?"参加予定":"Interested"}：${isJoined?1:0}${language==="ja"?"人":" person"}（${language==="ja"?"この端末でのデモ表示":"demo on this device"}）</p>
    <button class="${isJoined?"secondary":""}" onclick="toggleJoin(${e.id})">${isJoined?(language==="ja"?"参加を取り消す":"Cancel"):(language==="ja"?"参加する":"Join")}</button>
   </div>`;
- }).join("")||"<p>該当するイベントはありません。</p>";
+ }).join("")||(language==="ja"?"<p>該当するイベントはありません。</p>":"<p>No events found.</p>");
 }
+
 function setFilter(filter,button){
  currentFilter=filter;
  document.querySelectorAll("#eventFilters button").forEach(b=>b.classList.remove("active"));
  button.classList.add("active");
  renderEvents();
 }
+
 function toggleJoin(id){
  let ids=joined();
  if(ids.includes(id))ids=ids.filter(x=>x!==id);
@@ -208,6 +337,45 @@ function toggleJoin(id){
  localStorage.setItem("tsukubaJoined",JSON.stringify(ids));
  renderEvents();
 }
+
+function renderPlaces(){
+ const list=document.getElementById("placeList");
+ list.innerHTML=places.map((p,i)=>`
+  <div class="card place-card">
+   <img src="${p.image}" alt="${language==="ja"?p.name:p.en}" loading="lazy">
+   <div class="place-content">
+    <span class="tag">${language==="ja"?p.category:p.categoryEn}</span>
+    <h3>${language==="ja"?p.name:p.en}</h3>
+    <p>${language==="ja"?p.short:p.shortEn}</p>
+    <button class="detail-button" onclick="showPlace(${i})">${language==="ja"?"詳細を見る":"View details"}</button>
+   </div>
+  </div>
+ `).join("");
+}
+
+function showPlace(index){
+ const p=places[index];
+ document.getElementById("modalImage").src=p.image;
+ document.getElementById("modalImage").alt=language==="ja"?p.name:p.en;
+ document.getElementById("modalTag").textContent=language==="ja"?p.category:p.categoryEn;
+ document.getElementById("modalTitle").textContent=language==="ja"?p.name:p.en;
+ document.getElementById("modalDescription").textContent=language==="ja"?p.short:p.shortEn;
+ document.getElementById("modalAbout").textContent=language==="ja"?p.description:p.descriptionEn;
+ document.getElementById("modalActivities").textContent=language==="ja"?p.activities:p.activitiesEn;
+ document.getElementById("modalAccess").textContent=language==="ja"?p.access:p.accessEn;
+ document.getElementById("placeModal").classList.remove("hidden");
+ document.body.style.overflow="hidden";
+}
+
+function closePlace(){
+ document.getElementById("placeModal").classList.add("hidden");
+ document.body.style.overflow="";
+}
+
+function closePlaceOutside(event){
+ if(event.target.id==="placeModal")closePlace();
+}
+
 function renderPeople(){
  const search=document.getElementById("peopleSearch").value.toLowerCase();
  const filtered=people.filter(p=>(p.name+p.country+p.interests.join(" ")).toLowerCase().includes(search));
@@ -220,6 +388,7 @@ function renderPeople(){
   <p><button class="secondary" onclick="alert('このプロフィールはサンプルです。実際のメッセージ機能は今後追加予定です。')">交流してみる</button></p>
  </div>`).join("")||"<p>該当する人はいません。</p>";
 }
+
 function sendMessage(){
  const input=document.getElementById("chatInput");
  const value=input.value.trim();
@@ -232,6 +401,7 @@ function sendMessage(){
  box.scrollTop=box.scrollHeight;
  input.value="";
 }
+
 function translateDemo(){
  const value=document.getElementById("translateInput").value.trim();
  const examples={
@@ -245,6 +415,7 @@ function translateDemo(){
  const result=examples[value]||"この文章の翻訳には、外部の翻訳サービスとの接続が必要です。";
  document.getElementById("translationResult").textContent=result;
 }
+
 function toggleLanguage(){
  language=language==="ja"?"en":"ja";
  document.documentElement.lang=language;
@@ -256,9 +427,12 @@ function toggleLanguage(){
  document.getElementById("chatInput").placeholder=language==="ja"?"メッセージを入力":"Type a message";
  renderEvents();
  renderPeople();
+ renderPlaces();
 }
+
 renderEvents();
 renderPeople();
+renderPlaces();
 </script>
 </body>
 </html>
